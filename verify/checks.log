@@ -1,0 +1,5 @@
+Partial fraction, Laurent, and Lemma 2 checks passed
+Corner-zero checks: 104 passed; Sondow family: 2; total-order: 12
+Fractional-grid lemma checks: 129 random passed; 3 nontrivial m>=2 checks passed
+Shifted Legendre checks passed for 0 <= j <= 8
+ALL VERIFICATION CHECKS PASSED

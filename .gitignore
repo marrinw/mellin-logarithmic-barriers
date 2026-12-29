@@ -1,0 +1,10 @@
+.DS_Store
+lean/.lake/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+__pycache__/
+*.pyc

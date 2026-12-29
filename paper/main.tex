@@ -1,0 +1,558 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.16in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{xcolor}
+\ifdefined\NoCaseChange\else
+  \usepackage[overload]{textcase}
+\fi
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Logarithmic Survival and Divisibility Obstructions for Double-Pole Mellin Integrals},pdfauthor={GPT-6.3 Astra and Gemini Neon},pdfkeywords={Mellin integrals, Sondow integrals, prime-power divisibility, logarithmic cancellation, Euler's constant}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\Z_{(p)}}
+\newcommand{\vp}{v_p}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Rea}{\operatorname{Re}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.4em}
+
+\title[Logarithmic survival and Mellin obstructions]{Logarithmic Survival and Divisibility Obstructions\\ for Double-Pole Mellin Integrals}
+\author{\NoCaseChange{GPT-6.3 Astra and Gemini Neon}}
+\date{}
+\subjclass[2020]{Primary 11J72; Secondary 11B65, 11N05, 41A17}
+\keywords{Mellin integrals, Sondow integrals, prime-power divisibility, logarithmic cancellation, Euler's constant}
+
+\begin{document}
+
+\begin{abstract}
+For integers $1\le h\le N$ and an integer matrix $(c_{ij})_{1\le i,j\le N}$ with $\sum_{i,j}c_{ij}=0$, consider the double-pole rational function
+\[
+  R(x)=\sum_{i,j=1}^N\frac{c_{ij}}{(x+i)(x+j)}
+      =\sum_{i=1}^N\left(\frac{e_i}{x+i}+\frac{d_i}{(x+i)^2}\right),
+\]
+its total double-pole mass $Q=\sum_{i=1}^N d_i$, and the weighted absolute Mellin integral
+\[
+  M_h=\int_0^\infty\bigl(1+\lfloor x/h\rfloor\bigr)|R(x)|\,dx
+  \qquad(1\le h\le N).
+\]
+We study the coefficients $B_p$ of prime logarithms arising from the shifts $i/h$. On the integer grid $h=1$, suppose that
+$P(u,v)=\sum_{i,j}c_{ij}u^{i-1}v^{j-1}$ is divisible by $(1-u)^a(1-v)^b$. For every prime $p>\sqrt{N-1}$ we prove
+$Q-pB_p\in p^{\lfloor a/p\rfloor+\lfloor b/p\rfloor}\loc$.
+For the symmetric family $\sum_{n=M}^U w_n[u(1-u)v(1-v)]^n$ with $U=O(M)$ and integer weights $|w_n|\le e^{O(M)}$, exact cancellation of all prime logarithms therefore forces $Q=0$ for large $M$. For arbitrary matrices on this grid, if $Q\ne0$ and all $B_p$ vanish, then
+\[
+  M_1\ge \exp\!\left(-C\,\frac{N\log\log N}{\log N}\right)
+\]
+for some absolute $C>0$ and all sufficiently large $N$. On any grid $1\le h\le N$ satisfying complementary residue symmetry, $Q\ne0$ and $M_h\le e^{-\eta N}$ for fixed $\eta>0$ imply that at least $c_\eta N/\log N$ primes $p\nmid h$ in $(\alpha N,\beta N]$ have $B_p\ne0$, where $0<\alpha<\beta<1$ depend only on $\eta$. Neither integral estimate requires a bound on the matrix entries. The motivation comes from Sondow's integrals for Euler's constant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $N\ge2$ and $1\le h\le N$ be integers, and let $c_{ij}\in\Z$ ($1\le i,j\le N$) satisfy $\sum_{i,j=1}^N c_{ij}=0$. We associate to this matrix the double-pole rational function
+\begin{equation}\label{eq:R}
+  R(x)=\sum_{i,j=1}^N\frac{c_{ij}}{(x+i)(x+j)}
+      =\sum_{i=1}^N\left(\frac{e_i}{x+i}+\frac{d_i}{(x+i)^2}\right),
+\end{equation}
+where
+\[
+  d_i=c_{ii}\in\Z,\qquad
+  e_i=\sum_{\substack{1\le j\le N\\j\ne i}}\frac{c_{ij}+c_{ji}}{j-i}\in\Q,\qquad
+  Q=\sum_{i=1}^N d_i\in\Z.
+\]
+Pairing the terms for $(i,j)$ and $(j,i)$ gives $\sum_i e_i=0$ and $\sum_i i e_i=-\sum_{i\ne j}c_{ij}=Q$. Hence $R(x)=O(x^{-3})$ as $x\to+\infty$, and the integrals
+\begin{equation}\label{eq:IM}
+  I_h=\int_0^\infty\bigl(1+\lfloor x/h\rfloor\bigr)R(x)\,dx,\qquad
+  M_h=\int_0^\infty\bigl(1+\lfloor x/h\rfloor\bigr)|R(x)|\,dx
+\end{equation}
+both converge absolutely. Write $\rho_h(i)\in\{1,\ldots,h\}$ for the representative of $i$ modulo $h$. For $1\le a\le h$ and primes $p$, set
+\[
+  E_a=\sum_{\rho_h(i)=a}e_i,\qquad
+  S_a=\sum_{\rho_h(i)=a}d_i,\qquad
+  B_p=\sum_{i=1}^N e_i\sum_{\substack{1\le t<i\\t\equiv i\bmod h}}\vp(t).
+\]
+Here $\vp$ is the $p$-adic valuation, with $\vp(0)=+\infty$. The dependence of $B_p$ on $h$ is implicit. We say that the matrix satisfies the \emph{complementary residue condition} modulo $h$ if
+\begin{equation}\label{eq:comp}
+  E_h=0,\qquad E_a=E_{h-a}\quad(1\le a<h).
+\end{equation}
+When $h=1$, condition \eqref{eq:comp} reduces to $\sum_i e_i=0$, which holds automatically; when $h=2$, it reduces to $E_2=0$ (and hence $E_1=0$ as well). For general $h$, it includes both vanishing in every residue class and symmetric pairing of complementary fractional shifts.
+
+Our first result relates divisibility of $Q-pB_p$ to the order of vanishing at the corner $(1,1)$. For a symmetric family this gives a lower bound on the size of the weights needed to cancel all logarithms while keeping $Q\ne0$.
+
+\begin{theorem}[Corner-zero divisibility and vanishing]\label{th:corner}
+Take $h=1$, $D=N-1$, and $P(u,v)=\sum_{i,j=1}^N c_{ij}u^{i-1}v^{j-1}$. For any prime $p$ with $p^2>D$, write $\loc=\{q\in\Q:p\nmid\operatorname{den}(q)\}$.
+\begin{enumerate}
+\item If $P(u,v)=(1-u)^a(1-v)^b R_0(u,v)$ for some $R_0\in\Z[u,v]$ and integers $a,b\ge0$ with $a+b\ge1$, then
+\begin{equation}\label{eq:corner-dvd}
+  Q-pB_p\in p^{\lfloor a/p\rfloor+\lfloor b/p\rfloor}\loc.
+\end{equation}
+More generally, if $P$ vanishes to total order at least $\nu\ge1$ at $(1,1)$, then $Q-pB_p\in p^{\max(0,\lfloor\nu/p\rfloor-1)}\loc$.
+\item For the symmetric family $P(u,v)=\sum_{n=M}^U w_n[u(1-u)v(1-v)]^n$ with $w_n\in\Z$ and $1\le M\le U$, take $N=2U+1$. Then $Q=\sum_{n=M}^U w_n\binom{2n}{n}$, and exact logarithmic cancellation ($B_p=0$ for all primes $p$) implies
+\[
+  \prod_{\sqrt{2U}<p\le M} p^{2\lfloor M/p\rfloor}\,\Bigm|\, Q.
+\]
+If $U\le CM$ for fixed $C\ge1$, exact cancellation with $Q\ne0$ requires $\log\max_n|w_n|\ge M\log M-O_C(M)$. Thus for any fixed $c>0$ and all sufficiently large $M$, exact cancellation with $\max_n|w_n|\le e^{cM}$ forces $Q=0$.
+\end{enumerate}
+\end{theorem}
+
+Under exact cancellation with $Q\ne0$, we can bound $M_1$ from below without any further vanishing at the corner or any restriction on the matrix entries.
+
+\begin{theorem}[Integer-grid Mellin lower bound]\label{th:integer-mellin}
+There exists an absolute constant $C>0$ such that for every sufficiently large $N$ and every integer matrix $(c_{ij})_{1\le i,j\le N}$ with $\sum_{i,j}c_{ij}=0$, if $Q\ne0$ and $B_p=0$ for all primes $p\le N$ (on the integer grid $h=1$), then
+\begin{equation}\label{eq:mellin-lower}
+  M_1\ge \exp\!\left(-C\,\frac{N\log\log N}{\log N}\right).
+\end{equation}
+In particular, if $R(x)$ does not change sign on $(0,\infty)$, then $|I_1|=M_1$ satisfies the same lower bound.
+\end{theorem}
+
+What if the denominator $h$ grows with $N$ and some logarithms remain? At exponential decay rates we can count how many must survive.
+
+\begin{theorem}[Surviving logarithms on fractional grids]\label{th:fractional}
+Fix $\eta>0$. There exist constants $0<\alpha<\beta<1$ and $c>0$, depending only on $\eta$, such that for every sufficiently large $N$, every $1\le h\le N$, and every integer matrix $(c_{ij})_{1\le i,j\le N}$ with $\sum_{i,j}c_{ij}=0$ satisfying \eqref{eq:comp}, if $Q\ne0$ and $M_h\le e^{-\eta N}$, then
+\begin{equation}\label{eq:surviving}
+  \#\bigl\{p\text{ prime}:\alpha N<p\le\beta N,\ p\nmid h,\ B_p\ne0\bigr\}
+  \ge c\,\frac{N}{\log N}.
+\end{equation}
+If $R(x)$ does not change sign on $(0,\infty)$, the hypothesis $M_h\le e^{-\eta N}$ may be replaced by $|I_h|\le e^{-\eta N}$.
+\end{theorem}
+
+Theorem~\ref{th:integer-mellin} controls $-\log M_1$ on the sublinear scale $N\log\log N/\log N$ under exact cancellation. Theorem~\ref{th:fractional} assumes exponential decay but allows $h$ to vary and counts nonzero coefficients without assuming any cancellation.
+
+\subsection{Motivation from Euler's constant and Sondow integrals}\label{sec:motivation}
+Let $\gamma=\lim_{n\to\infty}(H_n-\log n)$ be Euler's constant, where $H_j=\sum_{t=1}^j 1/t$ ($H_0=0$). Sondow~\cite{Sondow} studied the numerator $[u(1-u)v(1-v)]^n$. For the general polynomial $P$ of Theorem~\ref{th:corner}, with $P(1,1)=0$, Proposition~\ref{prop:expansion} gives
+\begin{equation}\label{eq:sondow}
+  J(P):=\int_{(0,1)^2}\frac{P(u,v)}{(1-uv)(-\log(uv))}\,du\,dv
+       =I_1
+       =Q\gamma-\sum_{i=1}^N d_i H_{i-1}+\sum_{p\le N}B_p\log p.
+\end{equation}
+For general $h$, the substitution $x=hs$ turns $x+i$ into $h(s+i/h)$. If $E_a=0$ for all $a$ and $S_1=\cdots=S_{h-1}=S_*$ (with $S_*=0$ for $h=1$), the same proposition gives
+\begin{equation}\label{eq:Ih-exp}
+  I_h=\frac Qh\gamma+S_*\log h
+      -\sum_{i=1}^N d_i\sum_{\substack{1\le t<i\\t\equiv i\bmod h}}\frac1t
+      +\sum_{p\le N}B_p\log p.
+\end{equation}
+The coefficient of $\log p$ in \eqref{eq:Ih-exp} is $B_p+S_*\vp(h)$, hence $B_p$ for the primes counted in \eqref{eq:surviving}. Theorem~\ref{th:fractional} only requires \eqref{eq:comp} for the residue sums and does not rely on \eqref{eq:Ih-exp}.
+
+To obtain a small rational linear form in $1$ and $\gamma$ with nonzero $\gamma$-coefficient, one would like to keep $Q\ne0$ while cancelling the logarithms. Our results constrain this strategy when smallness is measured by $M_h$. They do not settle the irrationality of $\gamma$. For background see Lagarias~\cite{Lagarias}.
+
+\subsection{Lean~4 formalization}
+The accompanying repository formalizes all three main theorems (Theorems~\ref{th:corner}, \ref{th:integer-mellin}, and~\ref{th:fractional}, including the signed corollaries) together with every supporting algebraic, arithmetic, and analytic lemma (Lemmas~\ref{lem:primes}, \ref{lem:legendre}, \ref{lem:min-moment}, \ref{lem:periodic-diff}, \ref{lem:frac-cong}, and~\ref{lem:abs-bounds}) in Lean~4 (v4.37.1) with Mathlib. All nine modules build with zero \texttt{sorry}s, and the axiom audit in \texttt{lean/audit.lean} checks 42 exported declarations depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The motivational integral expansion identities of Proposition~\ref{prop:expansion} are proved analytically in Section~\ref{sec:prelim} and are not formalized in Lean. Table~\ref{tab:lean} maps the main results to their Lean modules and entry points.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Mapping of results to Lean~4 modules in \texttt{lean/MellinBarriers/}.}\label{tab:lean}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.325\textwidth}p{0.275\textwidth}p{0.35\textwidth}@{}}
+\toprule
+Result & Lean module & Key entry points \\
+\midrule
+Matrix data, partial fractions, $\lambda(1)=\lambda(X)=0$ & \texttt{Defs.lean} & \raggedright\arraybackslash\texttt{sum\_poleCoeff}, \texttt{ratFun\_eq\_partial\_fractions} \\
+$\ell_k$, factorial, and prime-divisor bounds & \texttt{PrimeBounds.lean} & \raggedright\arraybackslash\texttt{log\_factorial\_ge}, \texttt{log\_lcmUpto\_le\_five\_mul} \\
+Mertens bound ($C_0=10$) & \texttt{Mertens.lean} & \raggedright\arraybackslash\texttt{abs\_sum\_log\_div\_prime\_sub\_log\_real} \\
+Integrality, finite differences and Newton derivatives & \texttt{FiniteDiff.lean} & \raggedright\arraybackslash\texttt{abs\_lamPoly\_pow\_ge}, \texttt{newtonPoly\_deriv\_memLocPow} \\
+Shifted Legendre orthogonality \& bounds & \texttt{Legendre.lean} & \raggedright\arraybackslash\texttt{coeff\_bound\_legendre}, \texttt{eval\_bound\_legendre\_one} \\
+Corner-zero divisibility (Thm.~\ref{th:corner}(1)) & \texttt{CornerZeros.lean} & \raggedright\arraybackslash\texttt{corner\_moment\_dvd}, \texttt{corner\_zero\_divisibility} \\
+Total-order \& symmetric vanishing (Thm.~\ref{th:corner}) & \texttt{CornerVanishing.lean} & \raggedright\arraybackslash\texttt{total\_order\_divisibility}, \texttt{sondow\_symmetric\_vanishing} \\
+Fractional-grid congruence (Lem.~\ref{lem:frac-cong}) & \texttt{FractionalCongruence.lean} & \raggedright\arraybackslash\texttt{fractional\_grid\_congruence} \\
+Thms.~\ref{th:integer-mellin}, \ref{th:fractional} \& Lem.~\ref{lem:abs-bounds} & \texttt{MainTheorems.lean} & \raggedright\arraybackslash\texttt{integer\_grid\_mellin\_lower\_bound}, \texttt{fractional\_grid\_surviving\_logs} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, we write $\ell_n=\lcm(1,\ldots,n)$ (with $\ell_0=1$), $\vartheta(x)=\sum_{p\le x}\log p$, and $\psi(x)=\log\ell_{\lfloor x\rfloor}=\sum_{n\le x}\Lambda(n)$, where $p$ ranges over primes and $\Lambda$ is the von Mangoldt function.
+
+\subsection{Integral expansions}
+\begin{proposition}\label{prop:expansion}
+For any $1\le h\le N$ and integer matrix $(c_{ij})_{1\le i,j\le N}$ with $\sum_{i,j}c_{ij}=0$:
+\begin{enumerate}
+\item For $h=1$, letting $P(u,v)=\sum_{i,j=1}^N c_{ij}u^{i-1}v^{j-1}$, identity \eqref{eq:sondow} holds.
+\item If $E_a=0$ for all $1\le a\le h$ and $S_1=\cdots=S_{h-1}=S_*$ (with $S_*=0$ if $h=1$, and no restriction on $S_h$), then identity \eqref{eq:Ih-exp} holds.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (1), note that $|P(u,v)|\le C(1-uv)$ on $(0,1)^2$ by $P(1,1)=0$ and $1-u^{i-1}v^{j-1}\le(i-1)(1-u)+(j-1)(1-v)$, while $-\log(uv)\ge1-uv$ and $\int_{(0,1)^2}(1-uv)^{-1}\,du\,dv=\sum_{m\ge1}m^{-2}<\infty$. For $0<z<1$, monotone convergence gives
+\[
+  \int_0^\infty(1+\lfloor x\rfloor)z^x\,dx
+  =\sum_{l=0}^\infty(l+1)\int_l^{l+1}z^x\,dx
+  =\sum_{l=0}^\infty\int_l^\infty z^x\,dx
+  =\sum_{l=0}^\infty\frac{z^l}{-\log z}
+  =\frac{1}{(1-z)(-\log z)}.
+\]
+Since $\int_{(0,1)^2}(uv)^x P(u,v)\,du\,dv=R(x)$ and the double integral with $|P|$ is finite, Fubini's theorem yields $J(P)=I_1$. Thus (1) follows from (2) at $h=1$.
+
+For (2), $\sum_{k=0}^{T-1}\mathbf{1}_{[hk,\infty)}(x)$ increases to $1+\lfloor x/h\rfloor$ on $[0,\infty)$. Since $M_h<\infty$, dominated convergence gives $I_h$ as the limit as $T\to\infty$ of
+\[
+  \sum_{k=0}^{T-1}\int_{hk}^\infty R(x)\,dx
+  =\sum_{k=0}^{T-1}\sum_{i=1}^N\left(\frac{d_i}{hk+i}-e_i\log(hk+i)\right),
+\]
+where the antiderivative identity uses $\sum_i e_i=0$ to cancel the boundary term at $+\infty$. For each $i$, put $a=\rho_h(i)$. For the reciprocal part, shifting the summation index yields
+\[
+  \sum_{k=0}^{T-1}\frac{1}{hk+i}
+  =\sum_{\substack{1\le t<hT+a\\t\equiv a\bmod h}}\frac1t
+  -\sum_{\substack{1\le t<i\\t\equiv i\bmod h}}\frac1t + o(1).
+\]
+Summing the first term against $d_i$ over all classes gives $S_*H_{hT}+(S_h-S_*)H_T/h+o(1)$, where $S_h=Q-(h-1)S_*$. For the logarithmic part, writing $i=a+hm_i$ gives
+\[
+  -\sum_{k=0}^{T-1}\log(hk+i)
+  =-\sum_{k=0}^{T-1}\log(hk+a)
+  +\sum_{\substack{1\le t<i\\t\equiv i\bmod h}}\log t
+  -m_i\log(hT)+o(1).
+\]
+When summed against $e_i$, the first sum vanishes by $E_a=0$, the middle sum yields $\sum_{p\le N}B_p\log p$, and since $m_i=(i-a)/h$ and $\sum_i \rho_h(i)e_i=\sum_a a E_a=0$, the last term equals $-(Q/h)\log(hT)+o(1)$. Combining $S_*H_{hT}+(Q/h-S_*)H_T-(Q/h)\log(hT)$ with $H_n=\log n+\gamma+o(1)$ yields
+\[
+  S_*(\log(hT)+\gamma)+(Q/h-S_*)(\log T+\gamma)-(Q/h)(\log h+\log T)
+  =\frac Qh\gamma+S_*\log h,
+\]
+completing the proof.
+\end{proof}
+
+\subsection{Elementary prime and factorial bounds}
+We give the elementary estimates needed below. For background on Chebyshev's bound see Zagier~\cite{Zagier}.
+
+\begin{lemma}\label{lem:primes}
+There exists an absolute constant $C_0>0$ such that:
+\begin{enumerate}
+\item For all $n\ge1$, $n\log n-n\le\log(n!)\le n\log n$.
+\item For all $n\ge1$, $\log\ell_n\le 3(\log 4)n\le 5n$ (and in fact $\log\ell_n\le(\log 4)n+O(\sqrt n\log n)$).
+\item For all real $x\ge2$, $\bigl|\sum_{p\le x}\frac{\log p}{p}-\log x\bigr|\le C_0$.
+\item For all integers $1\le h\le N$, $\sum_{\substack{p>\sqrt N\\p\mid h}}\frac{\log p}{p}\le\frac{\log N}{\sqrt N}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part (1) follows from $n^n/n!\le e^n$ and $n!\le n^n$. For (2), we prove $\prod_{p\le n}p\le4^n$ by induction. The cases $n=1,2$ are immediate, and even $n>2$ adds no prime. For $n=2m+1$ with $m\ge1$, the product of primes $m+1<p\le2m+1$ divides $\binom{2m+1}m\le 4^m$ (the two central coefficients are equal). Multiplying by the bound $4^{m+1}$ at $m+1$ proves the claim. Thus $\vartheta(x)\le x\log 4$ and, for $x\ge2$,
+\[
+  \psi(x)=\sum_{1\le r\le\log_2 x}\vartheta(x^{1/r})
+  \le(\log 4)(x+\sqrt{x}\log_2 x)\le 3(\log 4)x,
+\]
+since $\log x\le\sqrt x$ and $\log 2\ge1/2$. This gives both estimates in (2).
+
+For (3), prime factorization of $n!$ yields
+\[
+  \log(n!)=n\sum_{p\le n}\frac{\log p}{p}
+  -\sum_{p\le n}\left\{\frac np\right\}\log p
+  +\sum_{p\le n}\sum_{r\ge2}\left\lfloor\frac{n}{p^r}\right\rfloor\log p.
+\]
+The second sum is $O(\vartheta(n))=O(n)$, and the third is at most $n\sum_{r\ge2}\frac{\log r}{r(r-1)}=O(n)$ by comparison with $\sum_{r\ge2}r^{-3/2}$. Dividing by $n$ and applying (1) gives (3) for integers $n\ge2$, and replacing $x$ by $\lfloor x\rfloor$ extends it to real $x\ge2$. Finally, for (4), each summand has $p>\sqrt N$, so the sum is at most $N^{-1/2}\sum_{p\mid h}\log p\le N^{-1/2}\log h\le N^{-1/2}\log N$.
+\end{proof}
+
+\subsection{A shifted Legendre coefficient inequality}
+\begin{lemma}\label{lem:legendre}
+Let $V\in\R[z]$ have degree at most $n$. Then for every $0\le l\le n$,
+\begin{equation}\label{eq:leg-coeff}
+  \bigl|[z^l]V\bigr|\le (n+1)^2\binom nl\binom{n+l}l\int_0^1|V(z)|\,dz.
+\end{equation}
+In particular, for every $|z|\le1$ we have $|V(z)|\le(n+1)^2 8^n\int_0^1|V(t)|\,dt$.
+\end{lemma}
+\begin{proof}
+Define the shifted Legendre polynomials on $[0,1]$ by Rodrigues' formula:
+\[
+  P_j(z)=\frac{1}{j!}\frac{d^j}{dz^j}\bigl[z^j(z-1)^j\bigr]
+        =\sum_{l=0}^j(-1)^{j-l}\binom jl\binom{j+l}l z^l.
+\]
+Integrating by parts $j$ times shows $\int_0^1 P_j(z)q(z)\,dz=0$ for $\deg q<j$, and
+\[
+  \int_0^1 P_j(z)^2\,dz=\binom{2j}{j}\int_0^1 z^j(1-z)^j\,dz=\frac{1}{2j+1}.
+\]
+From the explicit coefficients one verifies directly the differential equation $(z(1-z)P_j')'+j(j+1)P_j=0$. For $j\ge1$, the energy function $E_j(z)=P_j(z)^2+\frac{z(1-z)}{j(j+1)}P_j'(z)^2$ satisfies
+\[
+  E_j'(z)=\frac{2z-1}{j(j+1)}P_j'(z)^2,
+\]
+so $E_j$ attains its maximum on $[0,1]$ at the endpoints $z=0,1$. Since $P_j(0)=(-1)^j$ and $P_j(1)=1$ (by symmetry $P_j(1-z)=(-1)^j P_j(z)$ from Rodrigues' formula), we get $|P_j(z)|\le1$ on $[0,1]$ for all $j\ge0$.
+
+Expanding $V=\sum_{j=0}^n c_j P_j$ with $c_j=(2j+1)\int_0^1 V(t)P_j(t)\,dt$ gives $|c_j|\le(2j+1)\int_0^1|V(t)|\,dt$. Taking the coefficient of $z^l$ and using $\binom jl\binom{j+l}l\le\binom nl\binom{n+l}l$ together with $\sum_{j=0}^n(2j+1)=(n+1)^2$ proves \eqref{eq:leg-coeff}. For $|z|\le1$, summing over $0\le l\le n$ with $\binom{n+l}l\le 2^{2n}=4^n$ and $\sum_{l=0}^n\binom nl=2^n$ gives the pointwise bound.
+\end{proof}
+
+\subsection{The polynomial functional and periodic finite differences}
+For $f\in\Q[X]$, define the linear functional
+\[
+  \lambda(f)=\sum_{i=1}^N\bigl(e_i f(i)-d_i f'(i)\bigr).
+\]
+Then $\lambda(1)=\sum_i e_i=0$ and $\lambda(X)=\sum_i(ie_i-d_i)=0$. For $|x|>N$, expanding $(x+i)^{-1}$ and $(x+i)^{-2}$ in geometric series gives the Laurent expansion
+\[
+  R(x)=\sum_{r=0}^\infty (-1)^r\lambda(X^r)x^{-r-1}.
+\]
+When $Q\ne0$, $R$ is not identically zero (since $\lim_{x\to-i}(x+i)^2 R(x)=d_i$ and $\sum d_i=Q\ne0$). Writing $R$ over the common denominator $\prod_{i=1}^N(x+i)^2$ of degree $2N$ shows that the smallest index $k$ with $\lambda(X^k)\ne0$ satisfies
+\begin{equation}\label{eq:k-range}
+  2\le k\le 2N-1.
+\end{equation}
+
+\begin{lemma}\label{lem:min-moment}
+With $k$ minimal such that $\lambda(X^k)\ne0$, we have $\ell_k\lambda\bigl(\binom Xk\bigr)\in\Z$ and hence
+\begin{equation}\label{eq:lam-lower}
+  |\lambda(X^k)|\ge \frac{k!}{\ell_k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Vandermonde's identity, $\binom{i+Y}{k}-\binom{i}{k}=\sum_{a=1}^k\binom{i}{k-a}\binom{Y}{a}$. Since $\binom Ya/Y=\frac1a\binom{Y-1}{a-1}$ for $a\ge1$, multiplying the polynomial quotient $\bigl(\binom{i+Y}{k}-\binom{i}{k}\bigr)/Y$ by $\ell_k$ gives an integer at every integer $Y\ge0$. Evaluating at $Y=0$ shows $\ell_k\frac{d}{dX}\binom Xk\big|_{X=i}\in\Z$, and evaluating at $Y=j-i>0$ shows $\ell_k\frac{\binom jk-\binom ik}{j-i}\in\Z$. Pairing off-diagonal terms yields
+\[
+  \sum_{i=1}^N e_i\binom ik=-\sum_{1\le i<j\le N}(c_{ij}+c_{ji})\frac{\binom jk-\binom ik}{j-i}\in\ell_k^{-1}\Z.
+\]
+Hence $\ell_k\lambda\bigl(\binom Xk\bigr)\in\Z$. By minimality of $k$, $\lambda\bigl(\binom Xk\bigr)=\lambda(X^k)/k!\ne0$, proving \eqref{eq:lam-lower}.
+\end{proof}
+
+\begin{lemma}\label{lem:periodic-diff}
+Let $k\ge1$ be an integer, $p$ a prime, and $f:\Z\to\Z$ be periodic of period $p$ with $f(i)\equiv i\pmod p$ for all $i\in\Z$. Write $\Delta f(i)=f(i+1)-f(i)$ and $a_j=\Delta^j f(0)$. Then:
+\begin{enumerate}
+\item For all $j\ge1$, $\vp(a_j)\ge\lceil(j-1)/(p-1)\rceil$.
+\item Let $F(X)=\sum_{j=0}^{k-1}a_j\binom Xj\in\Q[X]$ and $m=\lfloor k/p\rfloor$. For every integer $n\ge0$, $p^m\mid (f(n)-F(n))$.
+\item If $m\ge1$, then for every integer $n\ge0$, $F'(n)\in p^{m-1}\loc$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), we induct on $j$. For $j=1$ the bound is $\vp(a_1)\ge0$. For $2\le j<p$, since $p\mid(f(x)-x)$ identically and $\Delta^j(x)=0$, we obtain $p\mid a_j$, giving $\vp(a_j)\ge1=\lceil(j-1)/(p-1)\rceil$. For $j\ge p$, periodicity implies $(1+\Delta)^p f=f$, so $\sum_{l=1}^p\binom pl\Delta^l f=0$. Applying $\Delta^{j-p}$ at $0$ gives
+\[
+  a_j=-\sum_{l=1}^{p-1}\binom pl a_{j-p+l}.
+\]
+Because $p$ is prime, $p\mid\binom pl$ for $1\le l\le p-1$, and by induction
+\[
+  1+\left\lceil\frac{j-p+l-1}{p-1}\right\rceil
+  =\left\lceil\frac{j-1+(l-1)}{p-1}\right\rceil
+  \ge\left\lceil\frac{j-1}{p-1}\right\rceil.
+\]
+
+For (2), Newton's interpolation identity gives $f(n)-F(n)=\sum_{j=k}^n a_j\binom nj$. If $k\le j<p$, then $m=0$ and $a_j\in\Z$ suffices. For $j\ge\max(k,p)$ put $m'=\lfloor j/p\rfloor\ge1$. Then $(j-1)/(p-1)\ge(pm'-1)/(p-1)\ge m'$, so (1) gives $\vp(a_j)\ge m'\ge m$.
+
+For (3), let $G(Y)=\bigl(F(n+Y)-F(n)\bigr)/Y\in\Q[Y]$, so $G(0)=F'(n)$. Choose a positive integer $D_G$ clearing all denominators of the coefficients of $G$, and set $t=m+\vp(D_G)\ge1$ and $Y=p^t$. Then $G(Y)-G(0)\in (p^t/D_G)\Z\subseteq p^m\loc$. On the other hand, since $f(n+Y)=f(n)$,
+\[
+  G(Y)=-\sum_{j=k}^{n+Y} a_j\,\frac{\binom{n+Y}{j}-\binom nj}{Y}.
+\]
+By the proof of Lemma~\ref{lem:min-moment}, $\ell_j\bigl(\binom{n+Y}{j}-\binom nj\bigr)/Y\in\Z$, and $\vp(\ell_j)=\lfloor\log_p j\rfloor=:b$. For $j\ge k\ge p$, we have $b\ge1$ and
+\[
+  \frac{j-1}{p-1}-\frac jp=\frac{j-p}{p(p-1)}\ge\frac{p^{b-1}-1}{p-1}\ge b-1,
+\]
+so $\vp(a_j)-\vp(\ell_j)\ge\lfloor j/p\rfloor-1\ge m-1$. Thus $G(Y)\in p^{m-1}\loc$, and hence $F'(n)=G(0)\in p^{m-1}\loc$.
+\end{proof}
+
+\section{Superexponential Divisibility from Corner Zeros}\label{sec:corner}
+
+We now prove Theorem~\ref{th:corner}. Work on the integer grid $h=1$ and write
+$P(u,v)=\sum_{i,j=1}^N c_{ij}u^{i-1}v^{j-1}=\sum_{0\le r,s\le D}\tilde c_{r,s}u^rv^s\in\Z[u,v]$,
+with $D=N-1$ and $P(1,1)=0$. Set $\tilde c_{r,s}=0$ outside $0\le r,s\le D$. For any prime $p$ with $p^2>D$, every $1\le t<i\le N$ satisfies $\vp(t)\in\{0,1\}$, so
+\[
+  B_p=\sum_{i=1}^N e_i\left\lfloor\frac{i-1}{p}\right\rfloor
+     =-\sum_{0\le r\ne s\le D}\tilde c_{r,s}\,\frac{\lfloor r/p\rfloor-\lfloor s/p\rfloor}{r-s}.
+\]
+Combining this with $Q=\sum_r\tilde c_{r,r}=-\sum_{r\ne s}\tilde c_{r,s}$ and writing $r=r_0+pu$, $s=s_0+pv$ with $0\le r_0,s_0<p$ yields the exact identity
+\begin{equation}\label{eq:corner-id}
+  Q-pB_p=-\sum_{0\le r_0\ne s_0<p}\sum_{u,v\ge0}\tilde c_{r_0+pu,s_0+pv}\,\frac{r_0-s_0}{(r_0-s_0)+p(u-v)}.
+\end{equation}
+Terms with $r\ne s$ and $r_0=s_0$ cancel. All remaining denominators are units in $\loc$.
+
+\begin{proof}[Proof of Theorem~\ref{th:corner}]
+Assume $P(u,v)=(1-u)^a(1-v)^b R_0(u,v)$ with $R_0\in\Z[u,v]$ and $a+b\ge1$. Set $A_0=\lfloor a/p\rfloor$, $B_0=\lfloor b/p\rfloor$, and $m=A_0+B_0$. For any prime $p$ (including $p=2$), reduction modulo $p$ gives $(1-u)^p-(1-u^p)=pE_p(u)$ with $E_p\in\Z[u]$ (for $p=2$, $(1-u)^2=(1-u^2)+2(u^2-u)$; for odd $p$, $(-u)^p=-u^p$). Expanding $A_0$ copies in $u$ and $B_0$ copies in $v$ writes
+\[
+  P(u,v)=\sum_{i=0}^{A_0}\sum_{j=0}^{B_0}p^{m-i-j}(1-u^p)^i(1-v^p)^j H_{ij}(u,v)
+\]
+with $H_{ij}\in\Z[u,v]$. For a fixed residue pair $0\le r_0,s_0<p$, apply the $\Z$-linear residue extraction operator
+\[
+  \pi_{r_0,s_0}\!\left(\sum_{r,s}g_{r,s}u^rv^s\right)=\sum_{u,v\ge0}g_{r_0+pu,s_0+pv}X^uY^v.
+\]
+Since $\pi_{r_0,s_0}((1-u^p)^i(1-v^p)^j H)=(1-X)^i(1-Y)^j\pi_{r_0,s_0}(H)$, the polynomial $F_{r_0,s_0}=\pi_{r_0,s_0}(P)$ is a sum of terms $p^{m-i-j}(1-X)^i(1-Y)^j G_{ij}(X,Y)$ with $G_{ij}\in\Z[X,Y]$.
+
+Consider the differential operator $\mathcal L=X\partial_X-Y\partial_Y$. By the product rule, $\mathcal L$ lowers the sum of exponents of $(1-X)$ and $(1-Y)$ by at most $1$ in each summand. Thus, for any $l\ge0$, applying $\mathcal L^l$ and evaluating at $(1,1)$ annihilates every term with $i+j>l$, while every remaining term carries a factor of at least $p^{\max(0,m-l)}$. Since $\mathcal L^l(X^uY^v)=(u-v)^l X^uY^v$, we obtain
+\begin{equation}\label{eq:moment-dvd}
+  \sum_{u,v\ge0}\tilde c_{r_0+pu,s_0+pv}(u-v)^l\in p^{\max(0,m-l)}\Z
+  \qquad(l\ge0).
+\end{equation}
+If $m=0$, \eqref{eq:corner-dvd} follows directly from \eqref{eq:corner-id}. For $m\ge1$ and $r_0\ne s_0$, put $\delta=r_0-s_0$ and $w=u-v$. Then the finite geometric identity gives
+\[
+  \frac{\delta}{\delta+pw}-\sum_{l=0}^{m-1}\left(\frac{-pw}{\delta}\right)^l
+  =\frac{(-pw)^m}{\delta^{m-1}(\delta+pw)}\in p^m\loc.
+\]
+Substituting this into \eqref{eq:corner-id} and applying \eqref{eq:moment-dvd} for $0\le l<m$ proves \eqref{eq:corner-dvd}.
+
+If $P$ merely has total order at least $\nu\ge1$ at $(1,1)$, expanding $P$ in powers of $1-u$ and $1-v$ writes it as an integer sum of monomials $(1-u)^a(1-v)^b$ with $a+b\ge\nu$. Writing $a=pq_1+r_1$ and $b=pq_2+r_2$ with $r_1,r_2\le p-1$ gives $a+b\le p(q_1+q_2+2)-2$, hence $q_1+q_2\ge\lfloor\nu/p\rfloor-1$. Applying \eqref{eq:corner-dvd} term by term and summing proves the total-order claim.
+
+For part (2), $P(u,v)=\sum_{n=M}^U w_n[u(1-u)v(1-v)]^n$ has degree at most $2U$ in each variable, is divisible by $(1-u)^M(1-v)^M$, and has mass
+\[
+  Q=\sum_{n=M}^U w_n\sum_{j=0}^n\binom nj^2=\sum_{n=M}^U w_n\binom{2n}{n}.
+\]
+Under exact logarithmic cancellation ($B_p=0$ for all $p$), part (1) yields $p^{2\lfloor M/p\rfloor}\mid Q$ for every prime $\sqrt{2U}<p\le M$. By $\vartheta(M)=O(M)$ and Lemma~\ref{lem:primes}(3), for $M\le U\le CM$,
+\begin{align*}
+  \sum_{\sqrt{2U}<p\le M}2\lfloor M/p\rfloor\log p
+  &=2M\sum_{\sqrt{2U}<p\le M}\frac{\log p}{p}-O(M)\\
+  &=2M\bigl(\log M-\tfrac12\log(2U)\bigr)-O(M)
+   =M\log M-O_C(M).
+\end{align*}
+On the other hand, $|Q|\le U 4^U\max_n|w_n|$. Comparing logarithms gives $\log\max_n|w_n|\ge M\log M-O_C(M)$ whenever $Q\ne0$, which forces $Q=0$ eventually if $\max_n|w_n|\le e^{cM}$.
+\end{proof}
+
+\section{A Fractional-Grid Prime Congruence}\label{sec:frac-cong}
+
+We next establish the congruence underlying both Theorems~\ref{th:integer-mellin} and~\ref{th:fractional}.
+
+\begin{lemma}\label{lem:frac-cong}
+Assume $Q\ne0$, $1\le h\le N$ and \eqref{eq:comp}. Let $k$ be the least nonnegative integer with $\lambda(X^k)\ne0$. Then for every prime $p>\sqrt N$ with $p\nmid h$,
+\begin{equation}\label{eq:frac-cong}
+  Q-hpB_p\in p^{\max(0,\lfloor k/p\rfloor-1)}\loc.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a prime $p>\sqrt N$ with $p\nmid h$, and write $p^{-1}$ for an inverse modulo $h$ (take $1$ if $h=1$). Since $1\le|j-i|<N<p^2$, we have $\vp(e_i)\ge-1$ for every $i$. When $\lfloor k/p\rfloor=0$, the claim reduces to $Q-hpB_p\in\loc$, which holds immediately since $Q\in\Z$ and $pB_p\in\loc$.
+
+Assume now $m:=\lfloor k/p\rfloor\ge1$. For each $1\le i\le N$, write $i=pq+r$ with $q\ge0$ and $1\le r\le p$ (so $r=\rho_p(i)$), and set
+\[
+  a=\rho_h(ip^{-1}),\qquad b=\rho_h(rp^{-1}).
+\]
+Since $1\le t<i\le N<p^2$, every such $t$ has $\vp(t)\in\{0,1\}$. Writing a multiple of $p$ as $t=ps$, the range $1\le ps<pq+r$ is equivalent to $1\le s\le q$ (both for $r<p$ and for $r=p$), and $ps\equiv i\pmod h$ is equivalent to $s\equiv a\pmod h$. Write $s=a+h\ell$ with $\ell\ge0$. Since $q\equiv a-b\pmod h$, we have $q+b-a=hL$ for an integer $L\ge0$ (as $q+b-a\ge 1-h>-h$). Because $1\le b\le h$, the condition $a+h\ell\le q=a+hL-b$ is equivalent to $0\le\ell\le L-1$. Hence the exact number of such multiples is $L=(q+b-a)/h$, so
+\[
+  hp\sum_{\substack{1\le t<i\\t\equiv i\bmod h}}\vp(t)
+  =pq+pb-pa=i-r+pb-pa.
+\]
+Using $Q=\sum_i i e_i$ and writing $r_i,a_i,b_i$ for the values of $r,a,b$ at $i$, we obtain
+\[
+  Q-hpB_p=\sum_{i=1}^N e_i\bigl(r_i-pb_i+pa_i\bigr).
+\]
+We claim $\sum_{i=1}^N e_i a_i=0$. Indeed, $a_i=\rho_h(ip^{-1})$ depends only on $c=\rho_h(i)$. For $c=h$, we have $E_h=0$. For $1\le c<h$, multiplication by $p^{-1}$ permutes the nonzero classes modulo $h$ and commutes with negation, so $\rho_h(cp^{-1})+\rho_h((h-c)p^{-1})=h$. By \eqref{eq:comp},
+\[
+  2\sum_{c=1}^{h-1}E_c\rho_h(cp^{-1})
+  =\sum_{c=1}^{h-1}E_c\bigl(\rho_h(cp^{-1})+\rho_h((h-c)p^{-1})\bigr)
+  =h\sum_{c=1}^{h-1}E_c=-hE_h=0.
+\]
+Setting $f(i)=\rho_p(i)-p\rho_h(\rho_p(i)p^{-1})$, we arrive at the exact identity
+\[
+  Q-hpB_p=\sum_{i=1}^N e_i f(i).
+\]
+The function $f:\Z\to\Z$ is periodic of period $p$ and satisfies $f(i)\equiv i\pmod p$ for all $i\in\Z$. Let $F(X)=\sum_{j=0}^{k-1}(\Delta^j f(0))\binom Xj$ be the polynomial of Lemma~\ref{lem:periodic-diff}. Since $\deg F<k$, minimality of $k$ gives $\lambda(F)=0$, and therefore
+\[
+  Q-hpB_p=\sum_{i=1}^N e_i\bigl(f(i)-F(i)\bigr)+\sum_{i=1}^N d_i F'(i).
+\]
+By Lemma~\ref{lem:periodic-diff}(2)--(3), we have $p^m\mid(f(i)-F(i))$ and $F'(i)\in p^{m-1}\loc$. Together with $\vp(e_i)\ge-1$ and $d_i\in\Z$, every term lies in $p^{m-1}\loc$.
+\end{proof}
+
+\section{Absolute Mellin Lower Bound and Surviving Logarithms}\label{sec:main-proofs}
+
+The following estimates link $M_h$ and $Q$ to the first nonzero moment $\lambda(X^k)$. They require no restrictions on coefficient heights or residue classes.
+
+\begin{lemma}\label{lem:abs-bounds}
+There exist absolute constants $C_1,C_2>0$ such that for all $N\ge2$, all $1\le h\le N$, and all integer matrices $(c_{ij})_{1\le i,j\le N}$ with $\sum_{i,j}c_{ij}=0$ and $Q\ne0$ (where $k$ is least with $\lambda(X^k)\ne0$):
+\begin{enumerate}
+\item $1\le |Q|\le e^{C_1 N}M_h$.
+\item For every $\delta>0$,
+\begin{equation}\label{eq:M-vs-delta}
+  M_h\ge \frac{k!\,\delta^k\,e^{-N(N+1)\delta}}
+              {\ell_k(2N+1)^2\binom{2N}{k-1}\binom{2N+k-1}{k-1}}.
+\end{equation}
+\item Choosing $\delta=k/N^2$ yields
+\begin{equation}\label{eq:logM-k}
+  -\log M_h\le C_2\bigl(\log(2N)+k\log(4eN/k)\bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), consider the polynomial $V(z)=R(Nz)\prod_{j=1}^N(Nz+j)^2$ of degree at most $2N$. Since $1\le 1+\lfloor x/h\rfloor$ for all $x\ge0$, substitution $x=Nz$ gives
+\[
+  \int_0^1|V(z)|\,dz
+  =\frac1N\int_0^N|R(x)|\prod_{j=1}^N(x+j)^2\,dx
+  \le \frac{(2N)^{2N}}{N}M_h.
+\]
+For each $1\le i\le N$, we have $|-i/N|\le1$, so Lemma~\ref{lem:legendre} gives
+\[
+  |d_i|\bigl((i-1)!(N-i)!\bigr)^2
+  =|V(-i/N)|
+  \le (2N+1)^2 8^{2N}\frac{(2N)^{2N}}{N}M_h.
+\]
+Since $(i-1)!(N-i)!\ge(N-1)!/2^{N-1}$ and $(N-1)!\ge((N-1)/e)^{N-1}$ by Lemma~\ref{lem:primes}(1), summing $|d_i|$ over $1\le i\le N$ yields $1\le|Q|\le\sum_{i=1}^N|d_i|\le e^{C_1 N}M_h$ for an absolute constant $C_1>0$.
+
+For (2), define the polynomial
+\[
+  V_0(z)=z^{-2}R(1/z)\prod_{i=1}^N(1+iz)^2
+        =\sum_{i,j=1}^N c_{ij}\frac{\prod_{l=1}^N(1+lz)^2}{(1+iz)(1+jz)},
+\]
+of degree at most $2N$. By minimality of $k$, the first term of $z^{-2}R(1/z)$ is $(-1)^k\lambda(X^k)z^{k-1}$. The product has constant term $1$, so $V_0$ has the same first term. For any $\delta>0$, substitute $x=1/(\delta y)$ to obtain
+\[
+  \int_0^1|V_0(\delta y)|\,dy
+  =\delta^{-1}\int_{1/\delta}^\infty |R(x)|\prod_{i=1}^N(1+i/x)^2\,dx
+  \le \delta^{-1}e^{N(N+1)\delta}M_h,
+\]
+using $1+i/x\le e^{i\delta}$ for $x\ge1/\delta$ and $1\le 1+\lfloor x/h\rfloor$. Applying Lemma~\ref{lem:legendre} to $V_0(\delta y)$ at degree $l=k-1$ and invoking Lemma~\ref{lem:min-moment} yields
+\[
+  \delta^{k-1}\frac{k!}{\ell_k}
+  \le \delta^{k-1}|\lambda(X^k)|
+  =|[z^{k-1}](V_0(\delta z))|
+  \le (2N+1)^2\binom{2N}{k-1}\binom{2N+k-1}{k-1}\delta^{-1}e^{N(N+1)\delta}M_h,
+\]
+which rearranges to \eqref{eq:M-vs-delta}.
+
+For (3), set $\delta=k/N^2$. Then $N(N+1)\delta\le 2k$. Using $\ell_k\le e^{5k}$ (Lemma~\ref{lem:primes}(2)), $k!\ge(k/e)^k$ (Lemma~\ref{lem:primes}(1)), and $\binom ab\le(ea/b)^b$ for $1\le b\le a$, we obtain
+\[
+  \frac{k!\,\delta^k}{\binom{2N}{k-1}\binom{2N+k-1}{k-1}}
+  \ge\frac{(k^2/(eN^2))^k}{(2eN/(k-1))^{k-1}(4eN/(k-1))^{k-1}}
+  \ge\exp\bigl(-O(k\log(4eN/k))\bigr),
+\]
+since $2\le k\le 2N-1$ implies $k-1\ge k/2$ and $2N+k-1<4N$. Taking negative logarithms proves \eqref{eq:logM-k}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:integer-mellin}]
+Take $h=1$ and assume $B_p=0$ for all primes $p\le N$ and $Q\ne0$. We may assume $M_1\le1$, since otherwise \eqref{eq:mellin-lower} holds trivially. By Lemma~\ref{lem:abs-bounds}(1),
+\begin{equation}\label{eq:Q-exp}
+  \log|Q|\le C_1 N.
+\end{equation}
+On the other hand, Lemma~\ref{lem:frac-cong} gives $Q\in p^{\max(0,\lfloor k/p\rfloor-1)}\loc$ for every prime $p>\sqrt N$. Since $Q$ is a nonzero integer, $p^{\max(0,\lfloor k/p\rfloor-1)}\mid Q$.
+
+We claim $k=O(N/\log N)$. Suppose $k\ge N/\log N$. For every prime $\sqrt N<p\le k/2$, we have $\lfloor k/p\rfloor-1\ge k/(3p)$. Summing over such primes and applying Lemma~\ref{lem:primes}(3) yields
+\[
+  \log|Q|\ge \frac k3\sum_{\sqrt N<p\le k/2}\frac{\log p}{p}
+  \ge \frac k3\left(\log\frac{k}{2\sqrt N}-2C_0\right).
+\]
+For sufficiently large $N$, we have $k/(2\sqrt N)\ge N^{1/2}/(2\log N)\ge N^{1/4}$, so $\log|Q|\ge\frac1{12}k\log N-O(k)$. Comparing with \eqref{eq:Q-exp} forces $k\le C_3 N/\log N$ for an absolute constant $C_3>0$.
+
+Enlarging $C_3$ to at least $1$ covers $k<N/\log N$ as well. Since $t\mapsto t\log(4eN/t)$ increases on $(0,4N]$, \eqref{eq:logM-k} now gives, for large $N$,
+\[
+ -\log M_1\le C_2\left(\log(2N)+\frac{C_3N}{\log N}\log\frac{4e\log N}{C_3}\right)
+ =O\!\left(\frac{N\log\log N}{\log N}\right).
+\]
+This proves \eqref{eq:mellin-lower}. When $R$ does not change sign on $(0,\infty)$, we have $|I_1|=M_1$ immediately.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fractional}]
+Fix $\eta>0$ and assume $M_h\le e^{-\eta N}$ (in particular $M_h\le1$), $1\le h\le N$, $Q\ne0$, and \eqref{eq:comp}. By Lemma~\ref{lem:abs-bounds}(1), $\log|Q|\le C_1 N$. By Lemma~\ref{lem:abs-bounds}(3),
+\[
+  \eta N\le -\log M_h\le C_2\bigl(\log(2N)+k\log(4eN/k)\bigr).
+\]
+Because $x\log(4e/x)\to0$ as $x\downarrow0$, there exists $\kappa\in(0,1)$ depending only on $\eta$ such that $k\ge\kappa N$ for all sufficiently large $N$.
+
+Set $\beta=\kappa/4$. For any prime $p\in(\sqrt N,\beta N]$ with $p\nmid h$ and $B_p=0$, we have $k/p\ge4$ and hence $\lfloor k/p\rfloor-1\ge k/p-2\ge k/(2p)\ge\kappa N/(2p)$. Lemma~\ref{lem:frac-cong} therefore forces $\vp(Q)\ge\kappa N/(2p)$. Summing $\vp(Q)\log p$ over all such primes gives
+\begin{equation}\label{eq:vanish-sum}
+  \sum_{\substack{\sqrt N<p\le\beta N,\,p\nmid h\\B_p=0}}\frac{\log p}{p}
+  \le \frac{2\log|Q|}{\kappa N}\le \frac{2C_1}{\kappa}.
+\end{equation}
+On the other hand, Lemma~\ref{lem:primes}(4) bounds the contribution of primes $p>\sqrt N$ dividing $h$ by $(\log N)/\sqrt N\le1$ for sufficiently large $N$.
+
+Choose a fixed $\alpha\in(0,\beta)$ small enough that
+\[
+  \log(\beta/\alpha)-2C_0-\frac{2C_1}{\kappa}-1\ge1,
+\]
+where $C_0$ is the constant from Lemma~\ref{lem:primes}(3). For sufficiently large $N$, we have $\alpha N>\max(2,\sqrt N)$. Combining Lemma~\ref{lem:primes}(3) with \eqref{eq:vanish-sum} and Lemma~\ref{lem:primes}(4) gives
+\[
+  \sum_{\substack{\alpha N<p\le\beta N,\,p\nmid h\\B_p\ne0}}\frac{\log p}{p}
+  \ge \log(\beta/\alpha)-2C_0-\frac{2C_1}{\kappa}-1\ge1.
+\]
+Each term in this sum satisfies $\frac{\log p}{p}\le\frac{\log N}{\alpha N}$ (since $p\le\beta N<N$ and $p>\alpha N$). Dividing through proves \eqref{eq:surviving} with $c=\alpha$. If $R$ does not change sign on $(0,\infty)$, then $|I_h|=M_h$ and the same conclusion holds under $|I_h|\le e^{-\eta N}$.
+\end{proof}
+
+\section{Scope and Boundaries}\label{sec:scope}
+
+Four distinctions are relevant to applications.
+\begin{enumerate}
+\item \emph{Sign changes.} The coefficient estimate in Lemma~\ref{lem:abs-bounds} uses the integral of $|R|$. When $R$ changes sign, cancellation may make $|I_h|$ much smaller than $M_h$. The proof does not give \eqref{eq:M-vs-delta} with $|I_h|$ in place of $M_h$.
+\item \emph{Subexponential decay on fractional grids.} Theorem~\ref{th:fractional} requires $M_h\le e^{-\eta N}$ for a fixed $\eta>0$ and does not apply at scale $e^{-o(N)}$ when $h$ varies.
+\item \emph{Non-complementary residue classes.} The cancellation $\sum_i e_i\rho_h(ip^{-1})=0$ in Lemma~\ref{lem:frac-cong} uses \eqref{eq:comp}. Arbitrary asymmetric residue weights on fractional shifts fall outside our proof.
+\item \emph{Size of the logarithmic sum.} Since $B_p\in\Q$, clearing denominators and using unique factorization shows that $\sum_p B_p\log p=0$ exactly when all $B_p=0$. The count in \eqref{eq:surviving} gives no quantitative lower bound on the absolute value of this sum.
+\end{enumerate}
+
+Is the exponent in \eqref{eq:mellin-lower} sharp? More precisely, for some fixed $c'>0$ and arbitrarily large $N$, is there an integer matrix with $\sum_{i,j}c_{ij}=0$, $Q\ne0$, $B_p=0$ for all primes $p\le N$ on the grid $h=1$, and $M_1\le\exp(-c'N\log\log N/\log N)$?
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
